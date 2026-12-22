@@ -1,0 +1,47 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+const App = () => {
+  const [mydata, setMydata] = useState([]);
+
+  const loadData = async () => {
+    const response = await axios.get("http://127.0.0.1:8000/getdata");
+    setMydata(response.data);
+  };
+
+  useEffect(() => {
+    loadData();
+  }, []);
+
+  return (
+    <>
+      <h1>Welcome To My App</h1>
+      <hr size="4" color="red" />
+      <table align="center" width="900" bgcolor="pink">
+        <thead>
+          <tr bgcolor="orange">
+            <th>id</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Mobile No</th>
+            <th>Contact</th>
+          </tr>
+        </thead>
+        <tbody>
+          {mydata.map((item) => (
+            <tr key={item.id}>
+              <td>{item.id}</td>
+              <td>{item.name}</td>
+              <td>{item.email}</td>
+              <td>{item.city}</td>
+              <td>{item.mobno}</td>
+              <td>{item.contact}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+};
+export default App;
