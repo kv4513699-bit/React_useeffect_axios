@@ -1,0 +1,64 @@
+import { useState, useEffect } from "react";
+import axios from "axios";
+
+function App() {
+  const [input, setInput] = useState({});
+  const [mydata, setMydata] = useState([]);
+
+  const api = "http://127.0.0.1:8000/students/api/students/";
+  const api_add = "http://127.0.0.1:8000/students/api/students/add/";
+
+  const loadData = async () => {
+    const res = await axios.get(api);
+    setMydata(res.data);
+  };
+
+  useEffect(() => { loadData(); }, []);
+
+  const handleInput = (e) => {
+    setInput({ ...input, [e.target.name]: e.target.value });
+  };
+
+  const handleSubmit = async () => {
+    await axios.post(api_add, input);
+    alert("Data Successfully Saved!!");
+    loadData();
+  };
+
+  return (
+    <>
+      <h1>Student Table - Django + React</h1>
+      Name: <input type="text" name="name" onChange={handleInput} /><br/>
+      Email: <input type="text" name="email" onChange={handleInput} /><br/>
+      City: <input type="text" name="city" onChange={handleInput} /><br/>
+      Mobno: <input type="text" name="mobno" onChange={handleInput} /><br/>
+      <button onClick={handleSubmit}>Submit</button>
+
+      <hr />
+      <table border="1" cellPadding="10">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>City</th>
+            <th>Mobno</th>
+          </tr>
+        </thead>
+        <tbody>
+          {mydata.map((s) => (
+            <tr key={s.id}>
+              <td>{s.id}</td>
+              <td>{s.name}</td>
+              <td>{s.email}</td>
+              <td>{s.city}</td>
+              <td>{s.mobno}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </>
+  );
+}
+
+export default App;
