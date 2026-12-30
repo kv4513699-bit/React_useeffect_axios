@@ -1,0 +1,104 @@
+import React, { useState } from "react";
+import "bootstrap/dist/css/bootstrap.min.css";
+
+function App() {
+  const [users, setUsers] = useState([
+    { id: 1, name: "Kapil", city: "Bhopal" },
+    { id: 2, name: "Yashika", city: "Indore" },
+  ]);
+
+  const [name, setName] = useState("");
+  const [city, setCity] = useState("");
+
+  // INSERT
+  const addUser = () => {
+    if (name === "" || city === "") {
+      alert("Dono field bharo");
+      return;
+    }
+    const newUser = {
+      id: Date.now(),
+      name: name,
+      city: city,
+    };
+    setUsers([...users, newUser]);
+    setName("");
+    setCity("");
+  };
+
+  // DELETE
+  const deleteUser = (id) => {
+    const filterData = users.filter((u) => u.id !== id);
+    setUsers(filterData);
+  };
+
+  return (
+    <div className="container mt-4">
+      <h2 className="text-center mb-4">Insert - Delete - Display</h2>
+
+      {/* FORM */}
+      <div className="card p-3 mb-4 shadow">
+        <div className="row">
+          <div className="col-md-4">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="Name likho"
+              value={name}
+              onChange={(e) => setName(e.target.value)}
+            />
+          </div>
+          <div className="col-md-4">
+            <input
+              type="text"
+              className="form-control"
+              placeholder="City likho"
+              value={city}
+              onChange={(e) => setCity(e.target.value)}
+            />
+          </div>
+          <div className="col-md-4">
+            <button className="btn btn-success w-100" onClick={addUser}>
+              + Add / Insert
+            </button>
+          </div>
+        </div>
+      </div>
+
+      {/* DISPLAY TABLE */}
+      <table className="table table-bordered table-striped text-center">
+        <thead className="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>City</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {users.map((u) => (
+            <tr key={u.id}>
+              <td>{u.id}</td>
+              <td>{u.name}</td>
+              <td>{u.city}</td>
+              <td>
+                <button
+                  className="btn btn-danger btn-sm"
+                  onClick={() => deleteUser(u.id)}
+                >
+                  Delete
+                </button>
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      {/* JSON DISPLAY */}
+      <h5>JSON Data:</h5>
+      <pre className="bg-light p-3 border">{JSON.stringify(users, null, 2)}</pre>
+    </div>
+  );
+}
+
+export default App;
